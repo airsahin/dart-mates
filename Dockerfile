@@ -10,4 +10,4 @@ ENV PATH /opt/conda/envs/dart_scoreboard/bin:$PATH
 
 COPY . .
 
-CMD ["streamlit", "run", "app.py", "--server.port=$PORT", "--server.address=0.0.0.0"]
+CMD streamlit run app.py --server.port=$PORT --server.address=0.0.0.0
