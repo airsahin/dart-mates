@@ -6,12 +6,8 @@ COPY environment.yml .
 
 RUN conda env create -f environment.yml
 
-# Activate the environment
-RUN echo "conda activate dart_scoreboard" >> ~/.bashrc
-SHELL ["/bin/bash", "--login", "-c"]
+ENV PATH /opt/conda/envs/dart_scoreboard/bin:$PATH
 
 COPY . .
 
-EXPOSE 8501
-
-CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+CMD ["streamlit", "run", "app.py", "--server.port=$PORT", "--server.address=0.0.0.0"]
