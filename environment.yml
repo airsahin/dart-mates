@@ -1,0 +1,7 @@
+name: dart_scoreboard
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - streamlit=1.28.0
+  
